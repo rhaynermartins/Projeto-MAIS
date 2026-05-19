@@ -49,11 +49,19 @@
     border-bottom: 0.5px solid var(--border);
   }
   .nav-logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem; font-weight: 700;
-    color: var(--dark); letter-spacing: -0.02em;
+    display: flex; align-items: center;
+    text-decoration: none;
+    background: transparent;
   }
-  .nav-logo span { color: var(--green); }
+  .logo-img {
+    height: 42px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
   .nav-cta {
     background: var(--dark); color: var(--cream);
     border: none; padding: 0.6rem 1.4rem;
@@ -355,7 +363,9 @@
 
 <div class="hero-background-area">
 <nav>
-  <div class="nav-logo">ma<span>is</span></div>
+  <a href="/" class="nav-logo">
+    <img src="/assets/logo-mais-header.png" alt="Mais" class="logo-img">
+  </a>
   <button class="nav-cta" onclick="openWhatsApp()">Quero meu plano</button>
 </nav>
 
