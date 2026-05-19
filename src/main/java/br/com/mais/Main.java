@@ -35,6 +35,10 @@ public class Main {
 
         get("/api/whatsapp-link", (request, response) -> {
             String messageKey = request.queryParams("message");
+            if (messageKey == null || messageKey.isBlank()) {
+                messageKey = DEFAULT_WHATSAPP_MESSAGE_KEY;
+            }
+
             String message = WHATSAPP_MESSAGES.getOrDefault(
                     messageKey,
                     WHATSAPP_MESSAGES.get(DEFAULT_WHATSAPP_MESSAGE_KEY)
