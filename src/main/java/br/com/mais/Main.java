@@ -1,6 +1,7 @@
 package br.com.mais;
 
 import static spark.Spark.get;
+import static spark.Spark.post;
 import static spark.Spark.port;
 import static spark.Spark.redirect;
 import static spark.Spark.staticFiles;
@@ -9,10 +10,14 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 public class Main {
     private static final int SERVER_PORT = 8080;
+    private static final List<Lead> LEADS = Collections.synchronizedList(new ArrayList<>());
     private static final String WHATSAPP_NUMBER = "5531999999999";
     private static final String DEFAULT_WHATSAPP_MESSAGE_KEY = "plano";
     private static final Map<String, String> WHATSAPP_MESSAGES = Map.of(
@@ -31,6 +36,28 @@ public class Main {
         get("/api/status", (request, response) -> {
             response.type("application/json; charset=utf-8");
             return "{\"status\":\"online\",\"service\":\"mais\"}";
+        });
+
+        post("/api/leads", (request, response) -> {
+            if (request.body() == null || request.body().isBlank()) {
+                response.status(400);
+                response.type("application/json; charset=utf-8");
+                return "{\"error\":\"Dados do lead não enviados.\"}";
+            }
+
+            Lead lead = Lead.fromJson(request.body());
+            LEADS.add(lead);
+
+            response.status(201);
+            response.type("application/json; charset=utf-8");
+            return "{\"status\":\"saved\",\"lead\":" + lead.toJson() + "}";
+        });
+
+        get("/api/leads", (request, response) -> {
+            response.type("application/json; charset=utf-8");
+            synchronized (LEADS) {
+                return "[" + String.join(",", LEADS.stream().map(Lead::toJson).toList()) + "]";
+            }
         });
 
         get("/api/whatsapp-link", (request, response) -> {

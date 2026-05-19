@@ -47,7 +47,10 @@
     background: rgba(245,240,232,0.85);
     backdrop-filter: blur(12px);
     border-bottom: 0.5px solid var(--border);
+    transition: transform 0.3s ease;
+    will-change: transform;
   }
+  .header-hidden { transform: translateY(-100%); }
   .nav-logo {
     display: flex; align-items: center;
     text-decoration: none;
@@ -357,16 +360,108 @@
     transition: opacity 0.2s, transform 0.15s; text-decoration: none;
   }
   .faixa-cta:hover { opacity: 0.9; transform: scale(1.02); }
+
+
+  /* LEAD CHAT */
+  .lead-chat-trigger {
+    position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 120;
+    background: var(--dark); color: var(--cream);
+    border: none; border-radius: 99px;
+    padding: 0.85rem 1.25rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 12px 32px rgba(26,24,20,0.18);
+    transition: background 0.2s, transform 0.15s;
+  }
+  .lead-chat-trigger:hover { background: var(--green); transform: translateY(-2px); }
+
+  .lead-chat {
+    position: fixed; right: 1.5rem; bottom: 5.2rem; z-index: 121;
+    width: min(380px, calc(100vw - 2rem));
+    max-height: min(620px, calc(100vh - 7rem));
+    display: none; flex-direction: column;
+    background: rgba(245,240,232,0.96);
+    backdrop-filter: blur(14px);
+    border: 0.5px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 18px 50px rgba(26,24,20,0.18);
+    overflow: hidden;
+  }
+  .lead-chat.open { display: flex; }
+  .lead-chat-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 1rem 0.85rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .lead-chat-title { font-size: 0.95rem; font-weight: 600; color: var(--dark); }
+  .lead-chat-subtitle { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .lead-chat-close {
+    width: 32px; height: 32px; border: none; border-radius: 50%;
+    background: rgba(26,24,20,0.06); color: var(--dark);
+    cursor: pointer; font-size: 1.1rem; line-height: 1;
+  }
+  .lead-chat-messages {
+    display: flex; flex-direction: column; gap: 0.75rem;
+    padding: 1rem; overflow-y: auto;
+  }
+  .lead-chat-message {
+    max-width: 88%; padding: 0.72rem 0.85rem;
+    border-radius: 14px; font-size: 0.86rem; line-height: 1.5;
+    white-space: pre-wrap;
+  }
+  .lead-chat-message.assistant {
+    align-self: flex-start;
+    background: white; color: var(--dark);
+    border: 0.5px solid var(--border);
+  }
+  .lead-chat-message.user {
+    align-self: flex-end;
+    background: var(--green); color: white;
+  }
+  .lead-chat-form {
+    display: flex; gap: 0.5rem;
+    padding: 0.85rem 1rem 1rem;
+    border-top: 0.5px solid var(--border);
+    background: rgba(245,240,232,0.92);
+  }
+  .lead-chat-input {
+    flex: 1; min-width: 0;
+    border: 1px solid var(--border); border-radius: 99px;
+    padding: 0.75rem 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem; outline: none;
+    background: white; color: var(--dark);
+  }
+  .lead-chat-input:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(45,90,61,0.1);
+  }
+  .lead-chat-submit {
+    border: none; border-radius: 99px;
+    background: var(--green); color: white;
+    padding: 0.75rem 0.95rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.86rem; font-weight: 500;
+    cursor: pointer;
+  }
+  .lead-chat-submit:disabled { opacity: 0.55; cursor: default; }
+
+  @media (max-width: 520px) {
+    .lead-chat-trigger { right: 1rem; bottom: 1rem; }
+    .lead-chat { right: 1rem; bottom: 4.8rem; }
+  }
+
 </style>
 </head>
 <body>
 
 <div class="hero-background-area">
-<nav>
+<nav class="site-header">
   <a href="/" class="nav-logo">
     <img src="/assets/logo-mais-header.png" alt="Mais" class="logo-img">
   </a>
-  <button class="nav-cta" onclick="openWhatsApp()">Quero meu plano</button>
+  <button class="nav-cta" onclick="openLeadChat()">Quero meu plano</button>
 </nav>
 
 <!-- HERO -->
@@ -377,7 +472,7 @@
     <p class="hero-sub">Você conta seu perfil. Nós analisamos e entregamos um plano personalizado e honesto — com o caminho mais realista para aumentar sua renda nos próximos 30 dias.</p>
 
     <div class="hero-form">
-      <button onclick="openWhatsApp()">Falar no WhatsApp</button>
+      <button onclick="openLeadChat()">Falar com a assistente</button>
     </div>
     <p class="hero-note">Grátis para começar · Sem cartão de crédito · Cancele quando quiser</p>
   </div>
@@ -398,7 +493,7 @@
     <span class="faixa-numero">95%</span>
     <h2 class="faixa-titulo">dos apostadores perdem dinheiro no longo prazo.<br>A sorte não é um plano de renda.</h2>
     <p class="faixa-sub">Você não precisa de sorte. Precisa de um caminho construído para o seu perfil — com habilidades que você já tem e tempo que você já possui. Isso não depende de nada além de você.</p>
-    <button class="faixa-cta" onclick="openWhatsApp()">Quero um plano de verdade</button>
+    <button class="faixa-cta" onclick="openLeadChat()">Quero um plano de verdade</button>
   </div>
 </section>
 
@@ -592,43 +687,37 @@
       <li>Ajustes no plano conforme você avança</li>
       <li>Suporte via chat</li>
     </ul>
-    <button class="price-cta" onclick="openWhatsApp()">Começar agora</button>
+    <button class="price-cta" onclick="openLeadChat()">Começar agora</button>
     <p class="price-guarantee">✓ 7 dias grátis · sem cobrar nada antes</p>
   </div>
 </section>
+
+
+
+<div class="lead-chat" id="lead-chat" aria-hidden="true">
+  <div class="lead-chat-header">
+    <div>
+      <div class="lead-chat-title">Assistente Mais</div>
+      <div class="lead-chat-subtitle">Plano personalizado de renda extra</div>
+    </div>
+    <button class="lead-chat-close" id="lead-chat-close" type="button" aria-label="Fechar chat">×</button>
+  </div>
+  <div class="lead-chat-messages" id="lead-chat-messages" aria-live="polite"></div>
+  <form class="lead-chat-form" id="lead-chat-form">
+    <input class="lead-chat-input" id="lead-chat-input" type="text" autocomplete="off" placeholder="Digite sua resposta" />
+    <button class="lead-chat-submit" id="lead-chat-submit" type="submit">Enviar</button>
+  </form>
+</div>
+<button class="lead-chat-trigger" id="lead-chat-trigger" type="button">Assistente IA</button>
+
 
 <footer>
   <strong>mais.</strong>
   Feito no Brasil · <a href="/termos-privacidade" style="color:var(--muted);text-decoration:none;">Política de Privacidade</a> · <a href="/termos-privacidade" style="color:var(--muted);text-decoration:none;">Termos de Uso</a>
 </footer>
 
+<script src="/script.js"></script>
 <script>
-  const WHATSAPP_NUMBER = "5531999999999";
-  const whatsappMessages = {
-    plano: "Olá! Quero receber meu plano de renda extra personalizado. Pode me ajudar?",
-    duvida: "Olá! Tenho uma dúvida sobre o plano de renda extra.",
-    assinatura: "Olá! Quero saber mais sobre a assinatura do Mais."
-  };
-
-  function buildWhatsAppLink(messageKey = 'plano') {
-    const message = whatsappMessages[messageKey] || whatsappMessages.plano;
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  }
-
-  async function openWhatsApp(messageKey = 'plano') {
-    try {
-      const response = await fetch(`/api/whatsapp-link?message=${encodeURIComponent(messageKey)}`);
-      if (!response.ok) {
-        throw new Error('Não foi possível buscar o link do WhatsApp.');
-      }
-
-      const data = await response.json();
-      window.location.href = data.url || buildWhatsAppLink(messageKey);
-    } catch (error) {
-      window.location.href = buildWhatsAppLink(messageKey);
-    }
-  }
-
   const reveals = document.querySelectorAll('.reveal');
   const observer = new IntersectionObserver(entries => {
     entries.forEach((e, i) => {

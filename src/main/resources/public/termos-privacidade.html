@@ -14,8 +14,14 @@
     --green: #2D5A3D;
     --muted: #6B6560;
     --border: rgba(26,24,20,0.12);
+    --terms-header-offset: 82px;
   }
-  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--dark); }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    padding-top: var(--terms-header-offset);
+  }
 
   nav {
     position: fixed; top: 0; left: 0; right: 0; z-index: 100;
@@ -23,18 +29,42 @@
     display: flex; align-items: center; justify-content: space-between;
     background: rgba(245,240,232,0.92); backdrop-filter: blur(12px);
     border-bottom: 0.5px solid var(--border);
+    transition: transform 0.3s ease;
+    will-change: transform;
   }
-  .nav-logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 700; color: var(--dark); }
-  .nav-logo span { color: var(--green); }
-  .nav-back { font-size: 0.85rem; color: var(--muted); text-decoration: none; display: flex; align-items: center; gap: 6px; }
-  .nav-back:hover { color: var(--dark); }
+  .header-hidden { transform: translateY(-100%); }
+  .nav-logo {
+    display: flex; align-items: center;
+    text-decoration: none;
+    background: transparent;
+  }
+  .logo-img {
+    height: 42px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+  .nav-cta {
+    background: var(--dark); color: var(--cream);
+    border: none; padding: 0.6rem 1.4rem;
+    border-radius: 99px; font-family: "DM Sans", sans-serif;
+    font-size: 0.85rem; font-weight: 500; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--green); transform: scale(1.02); }
 
   .tabs {
-    position: sticky; top: 64px; z-index: 90;
+    position: sticky; top: var(--terms-header-offset); z-index: 90;
+    transition: top 0.3s ease;
     background: rgba(245,240,232,0.95); backdrop-filter: blur(8px);
     border-bottom: 0.5px solid var(--border);
     display: flex; padding: 0 2.5rem;
   }
+  body.header-is-hidden .tabs { top: 0; }
+
   .tab-btn {
     padding: 1rem 1.5rem; font-size: 0.9rem; font-weight: 500;
     color: var(--muted); background: none; border: none;
@@ -79,9 +109,11 @@
 </head>
 <body>
 
-<nav>
-  <div class="nav-logo">ma<span>is</span>.</div>
-  <a class="nav-back" href="/">← Voltar</a>
+<nav class="site-header">
+  <a href="/" class="nav-logo">
+    <img src="/assets/logo-mais-header.png" alt="Mais" class="logo-img">
+  </a>
+  <button class="nav-cta" onclick="openWhatsApp()">Quero meu plano</button>
 </nav>
 
 <div class="tabs">
@@ -217,6 +249,7 @@
   Feito no Brasil · <a href="/termos-privacidade" style="color:inherit;">Política de Privacidade</a> · <a href="/termos-privacidade" style="color:inherit;">Termos de Uso</a>
 </footer>
 
+<script src="/script.js"></script>
 <script>
   function showDoc(id, btn) {
     document.querySelectorAll('.doc').forEach(d => d.classList.remove('active'));
