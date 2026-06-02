@@ -23,7 +23,7 @@ public class Main {
     private static final Map<String, String> WHATSAPP_MESSAGES = Map.of(
             "plano", "Olá! Quero receber meu plano de renda extra personalizado. Pode me ajudar?",
             "duvida", "Olá! Tenho uma dúvida sobre o plano de renda extra.",
-            "assinatura", "Olá! Quero saber mais sobre a assinatura do Mais."
+            "assinatura", "Olá! Quero saber mais sobre a assinatura Mais."
     );
 
     public static void main(String[] args) {
